@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        body{
+         margin-top: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container{
+            width: 300px;
+            height: 300px;
+             border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            line-height: 25px;
+            background-color: aqua;
+            box-shadow: 5px 5px 8px rgb(135, 210, 210);
+        }
+        button{
+            padding: 5px;
+            width: 70px;
+            background-color: rgb(48, 175, 34);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            margin-left: 30px;
+        }
+        input{
+            width: 65%;
+        }
+        button:hover{
+            background-color: green;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h1>Form Validation </h1>
+    <form action="#">
+        <label for="name">Name: </label>
+        <input type="text" name="username" id="name" >
+        <br><br>
+        <label for="email">Email: </label>
+        <input type="text" name="Email" id="email" >
+        <br></br>
+        <label for="password">password:</label>
+        <input type="password" name="pwd" id="password" >
+        <br><br>
+        <button>Submit</button>&nbsp;&nbsp;<button>Reset
+        </button>
+    </form>
+</div>
+
+    <script>
+        let i= document.getElementById("name");
+       let form= document.querySelector("form");
+
+
+        //take only alphabets from the keyboard
+       i.addEventListener("keypress",(e)=>{
+            const pattern = /^[A-Za-z]$/
+
+            if(!pattern.test(e.key)){  
+                e.preventDefault();  //prevent if the key does not match the regex
+            }
+       });
+
+
+       //form validation
+       form.addEventListener("submit",(e)=>{
+            e.preventDefault();
+            
+        //Username validation
+        let un = document.getElementById("name").value.trim();
+        let regexun = /^[a-zA-Z]+$/;
+        if(un === ""){
+            alert("Warning: Username cannot be empty")
+            return
+        } else if(un.length < 2 ) {
+            alert("Warning: Username cannot be less than 2 character ");
+            return
+            
+        } else if(un.length >15){
+                alert("Warning: Username cannot be greater than 15 character ");
+                return
+        } 
+        else if(!regexun.test(un)){
+            alert("Warning: Username cannot in digits and special characters")
+            return
+        }
+
+        //Email Validation
+        let mail = document.getElementById("email").value.trim();
+        const pattern = /^[a-zA-Z0-9._-]+@[A-Za-z.-]+\.[a-zA-Z]{2,}$/;
+
+        if(!pattern.test(mail)){
+            alert("Warning: Enter a valid Email")
+            return
+        } 
+      
+
+        const pwd = document.getElementById("password").value;
+        const pass = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@!#$*%]).{8,}$/;
+
+        if(!pass.test(pwd)){
+            alert("Enter a valid password")
+            return;
+        }
+    
+        alert("form submitted successfully")
+    });
+    </script>
+</body>
+</html>
